@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.invaders.rocketblasters.GameController"
+            prefWidth="800" prefHeight="600" style="-fx-background-color: #0b1220;">
+    <top>
+        <HBox spacing="24" alignment="CENTER_LEFT" BorderPane.alignment="CENTER">
+            <children>
+                <Label fx:id="scoreLabel" text="Score: 0" textFill="white"><font><Font size="16"/></font></Label>
+                <Label fx:id="livesLabel" text="Lives: 3" textFill="white"><font><Font size="16"/></font></Label>
+                <Label fx:id="bestLabel" text="Best: 0" textFill="lightgreen"><font><Font size="16"/></font></Label>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="restartBtn" text="Restart (Enter)" onAction="#onRestart" focusTraversable="false"/>
+                <Button text="Menu (Esc)" onAction="#onBackToMenu" focusTraversable="false"/>
+
+            </children>
+            <padding><Insets top="8" right="12" bottom="8" left="12"/></padding>
+        </HBox>
+    </top>
+    <center>
+        <StackPane>
+            <children>
+                <Canvas fx:id="canvas" width="800" height="560"/>
+            </children>
+        </StackPane>
+    </center>
+    <bottom>
+        <HBox spacing="16" alignment="CENTER" BorderPane.alignment="CENTER">
+            <children>
+                <Label textFill="lightgray" text="A/← &amp; D/→ move • SPACE shoot • ENTER restart • ESC menu"/>
+            </children>
+            <padding><Insets top="8" bottom="10"/></padding>
+        </HBox>
+    </bottom>
+</BorderPane>
